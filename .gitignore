@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vercel/
+.icon-work/
+*.tsbuildinfo
+.DS_Store

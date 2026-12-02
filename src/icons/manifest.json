@@ -1,0 +1,140 @@
+{
+  "name": "@bussola/icons",
+  "style": "bussola-monochrome-duotone",
+  "framework": "react",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "pill",
+      "label": "Medicação",
+      "group": "saude",
+      "tags": [
+        "remedio",
+        "capsula",
+        "medicacao"
+      ],
+      "component": "PillIcon"
+    },
+    {
+      "name": "dumbbell",
+      "label": "Academia",
+      "group": "saude",
+      "tags": [
+        "treino",
+        "academia",
+        "exercicio"
+      ],
+      "component": "DumbbellIcon"
+    },
+    {
+      "name": "laptop",
+      "label": "Trabalho",
+      "group": "foco",
+      "tags": [
+        "computador",
+        "trabalho",
+        "tela"
+      ],
+      "component": "LaptopIcon"
+    },
+    {
+      "name": "book",
+      "label": "Estudo",
+      "group": "foco",
+      "tags": [
+        "livro",
+        "estudo",
+        "leitura"
+      ],
+      "component": "BookIcon"
+    },
+    {
+      "name": "broom",
+      "label": "Tarefas domésticas",
+      "group": "casa",
+      "tags": [
+        "casa",
+        "limpeza",
+        "domesticas"
+      ],
+      "component": "BroomIcon"
+    },
+    {
+      "name": "utensils",
+      "label": "Refeição",
+      "group": "cuidado",
+      "tags": [
+        "almoco",
+        "jantar",
+        "refeicao"
+      ],
+      "component": "UtensilsIcon"
+    },
+    {
+      "name": "leaf",
+      "label": "Pausa sensorial",
+      "group": "cuidado",
+      "tags": [
+        "pausa",
+        "descanso",
+        "natureza"
+      ],
+      "component": "LeafIcon"
+    },
+    {
+      "name": "shower",
+      "label": "Banho / Higiene",
+      "group": "cuidado",
+      "tags": [
+        "banho",
+        "higiene",
+        "agua"
+      ],
+      "component": "ShowerIcon"
+    },
+    {
+      "name": "cart",
+      "label": "Compras",
+      "group": "casa",
+      "tags": [
+        "mercado",
+        "compras",
+        "lista"
+      ],
+      "component": "CartIcon"
+    },
+    {
+      "name": "walk",
+      "label": "Caminhada",
+      "group": "saude",
+      "tags": [
+        "caminhar",
+        "movimento",
+        "passo"
+      ],
+      "component": "WalkIcon"
+    },
+    {
+      "name": "spark",
+      "label": "Interesse / Lazer",
+      "group": "foco",
+      "tags": [
+        "lazer",
+        "hiperfoco",
+        "arte"
+      ],
+      "component": "SparkIcon"
+    },
+    {
+      "name": "sleep",
+      "label": "Descanso / Sono",
+      "group": "cuidado",
+      "tags": [
+        "dormir",
+        "noite",
+        "descanso"
+      ],
+      "component": "SleepIcon"
+    }
+  ]
+}

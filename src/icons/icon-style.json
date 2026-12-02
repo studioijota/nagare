@@ -1,0 +1,83 @@
+{
+  "name": "bussola-monochrome-duotone",
+  "grid": 24,
+  "live": 20,
+  "paint": "fill",
+  "minBar": 1.8,
+  "stroke": { "width": 2, "linecap": "round", "linejoin": "round" },
+  "radius": { "outer": 3, "inner": 1.2 },
+  "prefix": "ic",
+  "tones": {
+    "detail": { "fallbackOpacity": 1 },
+    "body": { "fallbackOpacity": 0.42 }
+  },
+  "palette": {
+    "light": {
+      "default": {
+        "detail": { "hex": "#181818", "token": "--accent-primary" },
+        "body": { "hex": "#BDBDBD", "token": "--border-strong" }
+      },
+      "hover": {
+        "detail": "#121212",
+        "body": "#9E9E9E"
+      },
+      "active": {
+        "detail": "#121212",
+        "body": "#757575"
+      },
+      "disabled": {
+        "detail": "#9E9E9E",
+        "body": "#E2E2E2"
+      }
+    },
+    "dark": {
+      "default": {
+        "detail": { "hex": "#F2F2F2", "token": "--accent-primary" },
+        "body": { "hex": "#525252", "token": "--border-strong" }
+      },
+      "hover": {
+        "detail": "#FFFFFF",
+        "body": "#6E6E6E"
+      },
+      "active": {
+        "detail": "#FFFFFF",
+        "body": "#8A8A8A"
+      },
+      "disabled": {
+        "detail": "#616161",
+        "body": "#2C2C2C"
+      }
+    }
+  },
+  "sizes": [16, 20, 24, 40],
+  "darkMode": "class",
+  "darkSelector": ["[data-theme=\"quiet\"]"],
+  "rendering": "geometricPrecision",
+  "primaryCheck": true,
+  "context": {
+    "font": "'Lexend', system-ui, sans-serif",
+    "radius": 16,
+    "brand": "#181818",
+    "onBrand": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "sidebar": "#F5F5F5",
+    "text": "#121212",
+    "border": "#E2E2E2",
+    "surfaceDark": "#171717",
+    "sidebarDark": "#0D0D0D",
+    "textDark": "#F5F5F5",
+    "borderDark": "#2C2C2C"
+  },
+  "rationale": [
+    {
+      "decision": "Monochrome duotone filled (detail + body)",
+      "because": "User requested pure black, white, and gray palette; two neutral tones preserve shape hierarchy cleanly at 16px-40px without visual overload.",
+      "source": "src/styles/tokens.css:1"
+    },
+    {
+      "decision": "darkSelector set to [data-theme=\"quiet\"]",
+      "because": "App toggles low-stimulus dark mode via data-theme='quiet' on documentElement.",
+      "source": "src/App.tsx:62"
+    }
+  ]
+}
