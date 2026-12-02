@@ -1,7 +1,8 @@
 import { RoutineActivity, TiimoAppState } from '../types';
 import { DEFAULT_ACTIVITIES, toDateKey } from './routineEngine';
 
-export const STORAGE_KEY = 'bussola_tiimo_v1';
+export const STORAGE_KEY = 'nagare_rotina_v1';
+const LEGACY_STORAGE_KEY = 'bussola_tiimo_v1';
 
 export function getTodayKey(): string {
   return toDateKey(new Date());
@@ -47,7 +48,7 @@ function backfillEssential(activities: RoutineActivity[]): RoutineActivity[] {
 export function loadTiimoState(): TiimoAppState {
   const starter = createStarterTiimoState();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return starter;
     const parsed = JSON.parse(raw) as Partial<TiimoAppState>;
     const activities = Array.isArray(parsed.activities)

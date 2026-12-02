@@ -4,3 +4,4 @@ dist/
 .icon-work/
 *.tsbuildinfo
 .DS_Store
+.vercel

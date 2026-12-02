@@ -1,6 +1,6 @@
 {
-  "name": "@bussola/icons",
-  "style": "bussola-monochrome-duotone",
+  "name": "@nagare/icons",
+  "style": "nagare-monochrome-duotone",
   "framework": "react",
   "grid": 24,
   "icons": [

@@ -33,7 +33,7 @@ import { ActivityIcon } from './components/ActivityIcon';
 import { NagareLogo } from './components/NagareLogo';
 import { FocusScreen } from './components/FocusScreen';
 
-const LAN_URL = 'http://192.168.100.76:5175';
+const PUBLIC_URL = 'https://nagare-foco.vercel.app';
 
 function colorStyleVars(color: ActivityColor): React.CSSProperties {
   return {
@@ -507,7 +507,7 @@ export function App() {
   const shareUrl =
     typeof window !== 'undefined' && window.location.protocol === 'https:'
       ? window.location.origin
-      : LAN_URL;
+      : PUBLIC_URL;
 
   const handleCopyUrl = async () => {
     try {
