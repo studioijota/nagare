@@ -490,6 +490,20 @@ export function App() {
     notify('Horários originais restaurados.');
   };
 
+  const handleClearAllActivities = () => {
+    setState((prev) => ({
+      ...prev,
+      activities: [],
+      completedByDate: {},
+      skippedByDate: {},
+      lowEnergyByDate: {},
+      timeShiftByDate: {},
+      checklistDoneByDate: {},
+    }));
+    setOptionsOpen(false);
+    notify('Rotina limpa.');
+  };
+
   const handleRestoreDefaults = () => {
     setState((prev) => ({
       ...prev,
@@ -501,7 +515,7 @@ export function App() {
       checklistDoneByDate: {},
     }));
     setOptionsOpen(false);
-    notify('Rotina exemplo restaurada.');
+    notify('Rotina exemplo carregada.');
   };
 
   const shareUrl =
@@ -1069,8 +1083,12 @@ export function App() {
               </button>
             )}
 
+            <button type="button" className="btn" onClick={handleClearAllActivities}>
+              Limpar todas as atividades
+            </button>
+
             <button type="button" className="btn" onClick={handleRestoreDefaults}>
-              Restaurar rotina exemplo
+              Carregar rotina exemplo
             </button>
 
             <div

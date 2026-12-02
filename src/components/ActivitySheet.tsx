@@ -28,7 +28,9 @@ const DAY_LABELS = [
   { dow: 0, short: 'Dom' },
 ];
 
-const DURATION_OPTIONS = [10, 15, 30, 45, 60, 90, 120];
+const MIN_DURATION_MIN = 5;
+const MAX_DURATION_MIN = 360;
+const DURATION_STEP_MIN = 5;
 
 export const ActivitySheet: React.FC<ActivitySheetProps> = ({
   isOpen,
@@ -42,7 +44,7 @@ export const ActivitySheet: React.FC<ActivitySheetProps> = ({
   const [icon, setIcon] = useState('📚');
   const [color, setColor] = useState<ActivityColor>('ambar');
   const [startTime, setStartTime] = useState('18:30');
-  const [durationMin, setDurationMin] = useState(45);
+  const [durationMin, setDurationMin] = useState(30);
   const [daysOfWeek, setDaysOfWeek] = useState<number[]>([0, 1, 2, 3, 4, 5, 6]);
   const [essential, setEssential] = useState(true);
   const [checklist, setChecklist] = useState<ChecklistItem[]>([]);
@@ -64,7 +66,7 @@ export const ActivitySheet: React.FC<ActivitySheetProps> = ({
       setIcon('book');
       setColor('ambar');
       setStartTime('18:00');
-      setDurationMin(45);
+      setDurationMin(30);
       setDaysOfWeek([1, 2, 3, 4, 5].includes(defaultDayOfWeek) ? [1, 2, 3, 4, 5] : [defaultDayOfWeek]);
       setEssential(false);
       setChecklist([]);
@@ -188,17 +190,63 @@ export const ActivitySheet: React.FC<ActivitySheetProps> = ({
 
           <div>
             <span className="field-label">Duração</span>
-            <div className="chip-scroll">
-              {DURATION_OPTIONS.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  className={`chip-btn ${durationMin === m ? 'active' : ''}`}
-                  onClick={() => setDurationMin(m)}
-                >
-                  {formatDuration(m)}
-                </button>
-              ))}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 8,
+                padding: '6px 8px',
+                borderRadius: 14,
+                border: '1px solid var(--border-subtle)',
+                backgroundColor: 'var(--bg-canvas)',
+                minHeight: 46,
+              }}
+            >
+              <button
+                type="button"
+                className="chip-btn"
+                aria-label="Diminuir 5 minutos"
+                disabled={durationMin <= MIN_DURATION_MIN}
+                onClick={() =>
+                  setDurationMin((prev) => Math.max(MIN_DURATION_MIN, prev - DURATION_STEP_MIN))
+                }
+                style={{
+                  minWidth: 52,
+                  justifyContent: 'center',
+                  opacity: durationMin <= MIN_DURATION_MIN ? 0.4 : 1,
+                }}
+              >
+                -5m
+              </button>
+              <span
+                style={{
+                  fontWeight: 600,
+                  fontSize: '0.95rem',
+                  fontFamily: 'var(--font-mono)',
+                  color: 'var(--ink-primary)',
+                  textAlign: 'center',
+                  flex: 1,
+                }}
+              >
+                {formatDuration(durationMin)}
+              </span>
+              <button
+                type="button"
+                className="chip-btn active"
+                aria-label="Aumentar 5 minutos"
+                disabled={durationMin >= MAX_DURATION_MIN}
+                onClick={() =>
+                  setDurationMin((prev) => Math.min(MAX_DURATION_MIN, prev + DURATION_STEP_MIN))
+                }
+                style={{
+                  minWidth: 52,
+                  justifyContent: 'center',
+                  opacity: durationMin >= MAX_DURATION_MIN ? 0.4 : 1,
+                }}
+              >
+                +5m
+              </button>
             </div>
           </div>
         </div>

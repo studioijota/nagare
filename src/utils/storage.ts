@@ -22,7 +22,7 @@ export function createStarterTiimoState(): TiimoAppState {
   return {
     theme: 'light',
     sound: true,
-    activities: DEFAULT_ACTIVITIES,
+    activities: [],
     completedByDate: {},
     skippedByDate: {},
     lowEnergyByDate: {},
