@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nagare-rotina-v1';
+const CACHE_NAME = 'nagare-rotina-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

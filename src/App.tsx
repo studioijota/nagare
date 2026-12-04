@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Award,
   Check,
   Copy,
   Edit2,
@@ -32,6 +33,8 @@ import { ActivitySheet } from './components/ActivitySheet';
 import { ActivityIcon } from './components/ActivityIcon';
 import { NagareLogo } from './components/NagareLogo';
 import { FocusScreen } from './components/FocusScreen';
+import { AchievementsSheet } from './components/AchievementsSheet';
+import { evaluateAchievements } from './utils/achievementsEngine';
 
 const PUBLIC_URL = 'https://nagare-foco.vercel.app';
 
@@ -80,8 +83,29 @@ export function App() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [editingActivity, setEditingActivity] = useState<RoutineActivity | null>(null);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [achievementsOpen, setAchievementsOpen] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const unlockedIdsRef = useRef<Set<string> | null>(null);
+
+  const achievementsSummary = useMemo(() => evaluateAchievements(state), [state]);
+
+  useEffect(() => {
+    const currentUnlocked = new Set(
+      achievementsSummary.items.filter((i) => i.unlocked).map((i) => i.id),
+    );
+    if (unlockedIdsRef.current === null) {
+      unlockedIdsRef.current = currentUnlocked;
+      return;
+    }
+    const newlyUnlocked = achievementsSummary.items.find(
+      (i) => i.unlocked && !unlockedIdsRef.current!.has(i.id),
+    );
+    unlockedIdsRef.current = currentUnlocked;
+    if (newlyUnlocked) {
+      notify(`Selo conquistado: ${newlyUnlocked.title} ${newlyUnlocked.kanji}`);
+    }
+  }, [achievementsSummary]);
 
   useEffect(() => {
     if (!showSplash) return;
@@ -515,7 +539,7 @@ export function App() {
       checklistDoneByDate: {},
     }));
     setOptionsOpen(false);
-    notify('Rotina exemplo carregada.');
+    notify('Sua rotina base foi carregada.');
   };
 
   const shareUrl =
@@ -601,6 +625,16 @@ export function App() {
         </div>
 
         <div className="header-icons">
+          <button
+            type="button"
+            className="circle-icon-btn"
+            aria-label="Conquistas Sumi-ê"
+            title={`Conquistas (${achievementsSummary.unlockedCount}/${achievementsSummary.totalCount})`}
+            onClick={() => setAchievementsOpen(true)}
+          >
+            <Award size={18} />
+          </button>
+
           <button
             type="button"
             className={`circle-icon-btn ${isLowEnergy ? 'is-active' : ''}`}
@@ -1088,7 +1122,7 @@ export function App() {
             </button>
 
             <button type="button" className="btn" onClick={handleRestoreDefaults}>
-              Carregar rotina exemplo
+              Carregar minha rotina base
             </button>
 
             <div
@@ -1148,6 +1182,12 @@ export function App() {
           onToggleChecklist={(itemId) => handleToggleChecklistItem(heroActivity.id, itemId)}
         />
       )}
+
+      <AchievementsSheet
+        isOpen={achievementsOpen}
+        summary={achievementsSummary}
+        onClose={() => setAchievementsOpen(false)}
+      />
 
       {toast && (
         <div className="toast-pill" role="status" aria-live="polite">

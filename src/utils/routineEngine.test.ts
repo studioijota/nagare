@@ -27,34 +27,34 @@ describe('Tiimo routineEngine', () => {
   });
 
   it('isActivityPast detects finished time windows', () => {
-    const morningMed = DEFAULT_ACTIVITIES[0]; // 07:30 + 10 = 07:40
-    expect(isActivityPast(morningMed, 7 * 60 + 35)).toBe(false);
-    expect(isActivityPast(morningMed, 7 * 60 + 40)).toBe(true);
+    const morningGym = DEFAULT_ACTIVITIES[0]; // 06:30 + 60 = 07:30
+    expect(isActivityPast(morningGym, 7 * 60 + 25)).toBe(false);
+    expect(isActivityPast(morningGym, 7 * 60 + 30)).toBe(true);
   });
 
   it('filters activities by dayOfWeek and sorts chronologically', () => {
     const wed = getActivitiesForDay(DEFAULT_ACTIVITIES, 3);
-    const tue = getActivitiesForDay(DEFAULT_ACTIVITIES, 2);
+    const sun = getActivitiesForDay(DEFAULT_ACTIVITIES, 0);
 
     expect(wed.some((a) => a.id === 'act-academia')).toBe(true);
-    expect(tue.some((a) => a.id === 'act-academia')).toBe(false);
-    expect(wed[0].startTime).toBe('07:30');
+    expect(sun.some((a) => a.id === 'act-academia')).toBe(false);
+    expect(wed[0].startTime).toBe('06:30');
   });
 
   it('pickActiveAndNext chooses in-progress activity, ignores skipped items, and falls back cleanly', () => {
     const wed = getActivitiesForDay(DEFAULT_ACTIVITIES, 3);
-    const duringGym = pickActiveAndNext(wed, ['act-med-manha'], 8 * 60 + 20);
-    expect(duringGym.active?.id).toBe('act-academia');
-    expect(duringGym.next?.id).toBe('act-trab-manha');
+    const duringBlock1 = pickActiveAndNext(wed, ['act-academia', 'act-med-0830'], 9 * 60 + 20);
+    expect(duringBlock1.active?.id).toBe('act-edicao-1');
+    expect(duringBlock1.next?.id).toBe('act-edicao-2');
 
-    // Skipping act-academia advances active to act-trab-manha
+    // Skipping act-edicao-1 advances active to act-edicao-2
     const afterSkip = pickActiveAndNext(
       wed,
-      ['act-med-manha'],
-      8 * 60 + 20,
-      ['act-academia'],
+      ['act-academia', 'act-med-0830'],
+      9 * 60 + 20,
+      ['act-edicao-1'],
     );
-    expect(afterSkip.active?.id).toBe('act-trab-manha');
+    expect(afterSkip.active?.id).toBe('act-edicao-2');
 
     const allIds = wed.map((a) => a.id);
     expect(pickActiveAndNext(wed, allIds, 10 * 60)).toEqual({
@@ -65,20 +65,20 @@ describe('Tiimo routineEngine', () => {
 
   it('computeFlowDelay shifts current + following when idle, and extends current + shifts following when running', () => {
     const wed = getActivitiesForDay(DEFAULT_ACTIVITIES, 3);
-    // Focus on act-almoco (12:30, 60 min) with act-trab-tarde (14:00) after it
-    const idleShifts = computeFlowDelay(wed, 'act-almoco', [], [], false, {}, 15);
+    // Focus on act-edicao-2 (10:00, 45 min) with act-edicao-3 (14:30) after it
+    const idleShifts = computeFlowDelay(wed, 'act-edicao-2', [], [], false, {}, 15);
     const shiftedIdle = applyDailyShifts(wed, idleShifts);
-    expect(shiftedIdle.find((a) => a.id === 'act-almoco')?.startTime).toBe('12:45');
-    expect(shiftedIdle.find((a) => a.id === 'act-trab-tarde')?.startTime).toBe('14:15');
+    expect(shiftedIdle.find((a) => a.id === 'act-edicao-2')?.startTime).toBe('10:15');
+    expect(shiftedIdle.find((a) => a.id === 'act-edicao-3')?.startTime).toBe('14:45');
     // Earlier item untouched
-    expect(shiftedIdle.find((a) => a.id === 'act-med-manha')?.startTime).toBe('07:30');
+    expect(shiftedIdle.find((a) => a.id === 'act-med-0830')?.startTime).toBe('08:30');
 
-    const runningShifts = computeFlowDelay(wed, 'act-almoco', [], [], true, {}, 15);
+    const runningShifts = computeFlowDelay(wed, 'act-edicao-2', [], [], true, {}, 15);
     const shiftedRunning = applyDailyShifts(wed, runningShifts);
-    const almocoRunning = shiftedRunning.find((a) => a.id === 'act-almoco');
-    expect(almocoRunning?.startTime).toBe('12:30');
-    expect(almocoRunning?.durationMin).toBe(75);
-    expect(shiftedRunning.find((a) => a.id === 'act-trab-tarde')?.startTime).toBe('14:15');
+    const block2Running = shiftedRunning.find((a) => a.id === 'act-edicao-2');
+    expect(block2Running?.startTime).toBe('10:00');
+    expect(block2Running?.durationMin).toBe(60);
+    expect(shiftedRunning.find((a) => a.id === 'act-edicao-3')?.startTime).toBe('14:45');
   });
 
   it('filterByEnergyMode hides non-essential items when lowEnergy is true and reports hiddenCount', () => {

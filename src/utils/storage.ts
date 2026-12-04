@@ -18,11 +18,30 @@ export function formatHeaderDate(dateKey: string): string {
   });
 }
 
+const LEGACY_SAMPLE_IDS = new Set([
+  'act-med-manha',
+  'act-academia',
+  'act-trab-manha',
+  'act-almoco',
+  'act-trab-tarde',
+  'act-casa',
+  'act-estudo',
+  'act-med-noite',
+]);
+
+function isUntouchedLegacySample(activities: RoutineActivity[]): boolean {
+  if (activities.length === 0) return false;
+  const hasLegacyId = activities.some(
+    (a) => a.id === 'act-med-manha' || a.id === 'act-almoco' || a.id === 'act-trab-manha',
+  );
+  return hasLegacyId && activities.every((a) => LEGACY_SAMPLE_IDS.has(a.id));
+}
+
 export function createStarterTiimoState(): TiimoAppState {
   return {
     theme: 'light',
     sound: true,
-    activities: [],
+    activities: DEFAULT_ACTIVITIES,
     completedByDate: {},
     skippedByDate: {},
     lowEnergyByDate: {},
@@ -51,9 +70,24 @@ export function loadTiimoState(): TiimoAppState {
     const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return starter;
     const parsed = JSON.parse(raw) as Partial<TiimoAppState>;
-    const activities = Array.isArray(parsed.activities)
-      ? backfillEssential(parsed.activities)
-      : starter.activities;
+    const rawActivities = Array.isArray(parsed.activities) ? parsed.activities : null;
+    const shouldUpgradeSample =
+      !rawActivities || rawActivities.length === 0 || isUntouchedLegacySample(rawActivities);
+    let activities = shouldUpgradeSample
+      ? DEFAULT_ACTIVITIES
+      : backfillEssential(rawActivities);
+
+    const javaCardInjected = localStorage.getItem('nagare_java_card_v1') === '1';
+    if (!javaCardInjected) {
+      const hasJavaCard = activities.some(
+        (a) => a.id === 'act-java-dio' || a.title.toLowerCase().includes('bootcamp itaú java'),
+      );
+      const javaDefault = DEFAULT_ACTIVITIES.find((a) => a.id === 'act-java-dio');
+      if (!hasJavaCard && javaDefault) {
+        activities = [...activities, javaDefault];
+      }
+      localStorage.setItem('nagare_java_card_v1', '1');
+    }
 
     return {
       theme: parsed.theme === 'quiet' ? 'quiet' : 'light',
